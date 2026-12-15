@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-senga: #B30008;
+  --color-mandarin: #F57D44;
+  --color-daisy: #FEE08E;
+  --color-vanilla: #FFF8E0;
+  --color-kiwi: #C1D653;
+  --color-tropicana: #769F13;
+  --color-maroon: #4A1A1F;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    color: #4A1A1F;
+    background-color: #F4E9C9;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Fraunces", Georgia, serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Artisan bakery paper grain texture */
+.bg-vanilla-grain {
+  background-color: #FFF8E0;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(254, 224, 142, 0.45) 0%, transparent 45%),
+    radial-gradient(circle at 88% 35%, rgba(245, 125, 68, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 20% 82%, rgba(193, 214, 83, 0.16) 0%, transparent 42%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Warm colored sticker shadows (no dull grey!) */
+.shadow-sticker {
+  box-shadow:
+    0 6px 18px -4px rgba(74, 26, 31, 0.10),
+    0 2px 6px -1px rgba(245, 125, 68, 0.16);
+}
+
+.shadow-sticker-warm {
+  box-shadow:
+    0 10px 24px -6px rgba(179, 0, 8, 0.18),
+    0 3px 8px -2px rgba(245, 125, 68, 0.22);
+}
+
+.shadow-sticker-green {
+  box-shadow:
+    0 8px 20px -5px rgba(118, 159, 19, 0.22),
+    0 2px 6px -1px rgba(193, 214, 83, 0.28);
+}
+
+/* Hide scrollbar for swipeable horizontal strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Skeleton shimmer in Daisy Desi */
+@keyframes daisyShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-daisy {
+  background: linear-gradient(90deg, #FEE08E 25%, #FFF8E0 50%, #FEE08E 75%);
+  background-size: 200% 100%;
+  animation: daisyShimmer 1.4s ease-in-out infinite;
+}
+
+/* Custom Leaflet warm Vanilla Cream map styling */
+.bantubumi-map,
+.bantubumi-map.leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #DFECBE;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.bantubumi-map .leaflet-tile,
+.bantubumi-map .leaflet-pane img {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.bantubumi-map .leaflet-control-attribution {
+  background: rgba(255, 248, 224, 0.85) !important;
+  color: #4A1A1F !important;
+  font-size: 9px !important;
+  padding: 2px 6px !important;
+  border-top-left-radius: 10px;
+  backdrop-filter: blur(2px);
+}
+
+.bantubumi-map .leaflet-control-attribution a {
+  color: #B30008 !important;
+}
+
+/* Pulsing custom disaster marker */
+@keyframes markerPulseRing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes markerDropBounce {
+  0% {
+    transform: translateY(-48px) scale(0.7);
+    opacity: 0;
+  }
+  55% {
+    transform: translateY(4px) scale(1.12);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(-6px) scale(0.96);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.bb-marker-pulse {
+  animation: markerPulseRing 2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+.bb-marker-drop {
+  animation: markerDropBounce 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* User simulated location pulse */
+@keyframes userLocPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.bb-user-pulse {
+  animation: userLocPulse 2s ease-out infinite;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(36px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-marker-pulse,
+  .bb-marker-drop,
+  .bb-user-pulse,
+  .skeleton-daisy {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "BantuBumi Jakarta",
+  "description": "Platform lapor bencana dan donasi gotong royong untuk warga DKI Jakarta.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
